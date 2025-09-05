@@ -1,0 +1,8 @@
+.git
+**/.turbo
+**/.env
+**/.next
+**/dist
+**/node_modules
+**/out
+volumes

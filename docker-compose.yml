@@ -1,0 +1,80 @@
+services:
+  web:
+    container_name: kumigen-web
+    image: kumigen-web:latest
+    env_file:
+      - ./.env.prod
+    environment:
+      - NODE_ENV
+      - PORT=${KUMIGEN_WEB_PORT}
+      - KUMIGEN_API_GATEWAY_BASE=http://kumigen-api-gateway:${KUMIGEN_API_GATEWAY_PORT}
+      - KUMIGEN_USER_SERVICE_BASE=http://kumigen-user-service:${KUMIGEN_USER_SERVICE_PORT}
+    build:
+      context: .
+      dockerfile: ./apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+      - api-gateway
+    networks:
+      - app-net
+
+  api-gateway:
+    container_name: kumigen-api-gateway
+    image: kumigen-api-gateway:latest
+    env_file:
+      - ./.env.prod
+    environment:
+      - NODE_ENV=production
+    build:
+      context: .
+      dockerfile: ./services/api-gateway/Dockerfile
+    ports:
+      - "${KUMIGEN_API_GATEWAY_PORT}:${KUMIGEN_API_GATEWAY_PORT}"
+    depends_on:
+      - db
+    networks:
+      - app-net
+
+  user-service:
+    container_name: kumigen-user-service
+    image: kumigen-user-service:latest
+    env_file:
+      - ./.env.prod
+    environment:
+      - NODE_ENV=production
+    build:
+      context: .
+      dockerfile: ./services/user-service/Dockerfile
+    ports:
+      - "${KUMIGEN_USER_SERVICE_PORT}:${KUMIGEN_USER_SERVICE_PORT}"
+    depends_on:
+      - db
+    networks:
+      - app-net
+
+  db:
+    container_name: db
+    image: postgres:17
+    env_file:
+      - ./.env.prod
+    environment:
+      POSTGRES_USER: ${KUMIGEN_PG_USER}
+      POSTGRES_PORT: ${KUMIGEN_PG_PORT}
+      POSTGRES_PASSWORD: ${KUMIGEN_PG_PASSWORD}
+      POSTGRES_DB: ${KUMIGEN_PG_NAME}
+    ports:
+      - "5432:5432"
+    networks:
+      - app-net
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+  turbo-cache-data:
+
+networks:
+  app-net:
+    driver: bridge

@@ -1,0 +1,30 @@
+{
+    "$schema": "https://turborepo.com/schema.json",
+    "envMode": "strict",
+    "globalPassThroughEnv": [
+        "KUMIGEN_API_GATEWAY_BASE",
+        "KUMIGEN_USER_SERVICE_BASE"
+    ],
+    "tasks": {
+        "build": {
+            "inputs": ["$TURBO_DEFAULT$"],
+            "outputs": [
+                "dist/**",
+                ".next/**",
+                "!.next/cache/**",
+                "public/dist/**"
+            ],
+            "dependsOn": ["^build"]
+        },
+        "lint": {
+            "dependsOn": ["^lint"]
+        },
+        "dev": {
+            "cache": false,
+            "persistent": true
+        },
+        "clean": {
+            "cache": false
+        }
+    }
+}

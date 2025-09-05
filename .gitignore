@@ -1,0 +1,10 @@
+.turbo
+node_modules
+out
+dist
+
+.env.*
+!.env.dev.example
+!.env.prod.example
+
+volumes

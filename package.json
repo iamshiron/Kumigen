@@ -1,0 +1,32 @@
+{
+    "name": "kumigen",
+    "version": "0.0.0",
+    "private": true,
+    "workspaces": [
+        "services/*",
+        "packages/*",
+        "apps/*"
+    ],
+    "scripts": {
+        "turbo:dev": "turbo run dev",
+        "dev": "bun run --env-file=.env.dev turbo:dev",
+        "turbo:build": "turbo run build",
+        "build": "bun run --env-file=.env.prod turbo:build",
+        "clean": "turbo run clean",
+        "format": "biome format --write \"**/*.{ts,tsx,md}\"",
+        "lint": "turbo run lint",
+        "check": "turbo run check",
+        "test": "turbo run test"
+    },
+    "dependencies": {},
+    "devDependencies": {
+        "@biomejs/biome": "^2.2.2",
+        "prettier": "^3.2.5",
+        "turbo": "^2.5.0"
+    },
+    "packageManager": "bun@1.2.19",
+    "engines": {
+        "node": ">=14.0.0",
+        "npm": ">=7.0.0"
+    }
+}
